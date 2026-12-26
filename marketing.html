@@ -1,0 +1,199 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0610">
+<title>Lina Labs · Marketing</title>
+<style>
+:root{--bg:#0b0610;--card:#160b1a;--line:#3a1c33;--pink:#ff6fae;--pink2:#ffa8cf;--dim:#b794ad;--cyan:#7fe6ff;--green:#9be7b4}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+body{min-height:100dvh;padding:env(safe-area-inset-top) 0 calc(132px + env(safe-area-inset-bottom))}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;background-image:linear-gradient(rgba(255,111,174,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,111,174,.05) 1px,transparent 1px);background-size:26px 26px;mask-image:radial-gradient(circle at 50% 0,#000,transparent 72%)}
+.wrap{max-width:520px;margin:0 auto;padding:0 20px;position:relative}
+.glow{position:fixed;top:-140px;left:50%;transform:translateX(-50%);width:420px;height:300px;background:radial-gradient(closest-side,rgba(255,111,174,.28),transparent 70%);pointer-events:none;filter:blur(10px)}
+header.top{display:flex;align-items:center;justify-content:space-between;padding:26px 0 12px;position:relative}
+.brand{font-family:Georgia,'Times New Roman',serif;font-size:27px;letter-spacing:.3px}
+.brand small{display:block;font-family:inherit;font-size:11px;letter-spacing:3.2px;text-transform:uppercase;color:var(--dim);margin-top:5px}
+.dot{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;background:linear-gradient(145deg,#1d0f22,#120914);color:var(--pink);font-size:15px;position:relative}
+.dot:after{content:"";position:absolute;inset:-1px;border-radius:50%;border:1px solid rgba(255,111,174,.4);animation:pulse 2.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.2;transform:scale(1)}50%{opacity:.7;transform:scale(1.14)}}
+.hero{border:1px solid var(--line);border-radius:26px;padding:22px 22px 20px;background:linear-gradient(160deg,#1b0e20,#0f0713 70%);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-60px;top:-70px;width:180px;height:180px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,111,174,.35),transparent)}
+.cap{font-size:10.5px;letter-spacing:3px;text-transform:uppercase;color:var(--dim)}
+.big{font-family:Georgia,serif;font-size:42px;line-height:1;margin:12px 0 4px;letter-spacing:-.5px}
+.big em{font-style:normal;font-size:18px;color:var(--pink2);margin-right:4px;vertical-align:6px}
+.sub{font-size:12.5px;color:var(--dim)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.stat{border:1px solid var(--line);border-radius:18px;padding:13px 12px;background:var(--card);position:relative;overflow:hidden}
+.stat:before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:linear-gradient(var(--pink),transparent)}
+.stat b{display:block;font-family:Georgia,serif;font-size:20px;font-weight:400;margin-top:4px}
+.stat span{font-size:9.5px;letter-spacing:1.6px;text-transform:uppercase;color:var(--dim)}
+h2.sec{font-family:Georgia,serif;font-weight:400;font-size:18px;margin:26px 0 12px;display:flex;justify-content:space-between;align-items:baseline}
+h2.sec span{font-family:inherit;font-size:10.5px;letter-spacing:2px;color:var(--dim);text-transform:uppercase}
+.card{border:1px solid var(--line);border-radius:20px;padding:16px;background:var(--card)}
+.seg{display:flex;gap:6px;background:#0e0712;border:1px solid var(--line);border-radius:16px;padding:5px;margin-bottom:14px}
+.seg button{flex:1;border:0;background:transparent;color:var(--dim);padding:10px 0;border-radius:12px;font-size:12.5px;letter-spacing:.4px}
+.seg button.on{background:linear-gradient(145deg,#ff6fae,#e04c8c);color:#1a0410;font-weight:600}
+label{display:block;font-size:10.5px;letter-spacing:2px;text-transform:uppercase;color:var(--dim);margin:12px 0 6px}
+input,textarea,select{width:100%;background:#0e0712;border:1px solid var(--line);border-radius:14px;color:#fff;font-size:15px;padding:13px 14px;font-family:inherit;outline:none;-webkit-appearance:none;appearance:none}
+input:focus,textarea:focus,select:focus{border-color:var(--pink)}
+textarea{min-height:76px;resize:vertical}
+.row2{display:grid;grid-template-columns:1.4fr 1fr;gap:10px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.btn{width:100%;margin-top:16px;border:0;border-radius:16px;padding:15px;font-size:14.5px;font-weight:600;letter-spacing:.4px;color:#1a0410;background:linear-gradient(145deg,#ffa8cf,#ff6fae 60%,#e04c8c);box-shadow:0 10px 30px -12px rgba(255,111,174,.7)}
+.list{margin-top:4px}
+.item{display:flex;align-items:center;gap:13px;padding:14px 2px;border-bottom:1px solid rgba(255,111,174,.10)}
+.item:last-child{border-bottom:0}
+.ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:14px;border:1px solid var(--line);background:#0e0712;flex:0 0 auto;color:var(--pink2)}
+.ic.sp{color:#ffb08a;border-color:#4a2b1c}
+.it{flex:1;min-width:0}
+.it b{display:block;font-size:14.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.it span{font-size:11.5px;color:var(--dim)}
+.amt{font-family:Georgia,serif;font-size:15px;color:var(--pink2);text-align:right}
+.pill{display:inline-block;font-size:9.5px;letter-spacing:1px;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:3px 9px;color:var(--dim);margin-right:6px}
+.pill.ig{color:#ffa8cf;border-color:#4a1c2b}.pill.tt{color:var(--cyan);border-color:#1c3d4a}.pill.th{color:#c9b3ff;border-color:#33244a}
+.del{border:0;background:transparent;color:#5c3a52;font-size:16px;padding:4px 2px}
+.empty{text-align:center;color:var(--dim);font-size:13px;padding:26px 10px}
+.note{border-left:2px solid var(--pink);padding:2px 0 2px 12px;margin:14px 0}
+.note b{display:block;font-size:14.5px;font-weight:500}
+.note span{font-size:11.5px;color:var(--dim)}
+.bar{height:6px;border-radius:6px;background:#2a1426;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#ff6fae,#ffa8cf)}
+nav.tab{position:fixed;left:0;right:0;bottom:0;padding:10px 20px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(to top,#0b0610 60%,transparent);display:flex;justify-content:center;gap:8px;z-index:5;pointer-events:none}
+nav.tab button{pointer-events:auto;border:1px solid var(--line);background:rgba(22,11,26,.9);backdrop-filter:blur(10px);color:var(--dim);border-radius:16px;padding:11px 16px;font-size:11.5px;letter-spacing:.4px}
+nav.tab button.on{color:#1a0410;border-color:transparent;background:linear-gradient(145deg,#ffa8cf,#ff6fae)}
+.screen{display:none;animation:f .35s ease}
+.screen.on{display:block}
+@keyframes f{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.toast{position:fixed;left:50%;bottom:132px;transform:translateX(-50%) translateY(20px);background:#fff;color:#1a0410;padding:11px 18px;border-radius:14px;font-size:13px;font-weight:600;opacity:0;transition:.3s;pointer-events:none;z-index:9}
+.toast.on{opacity:1;transform:translateX(-50%)}
+</style></head><body>
+<div class="glow"></div>
+<div class="wrap">
+<header class="top">
+  <div class="brand">Marketing<small>Lina Labs · Growth</small></div>
+  <div class="dot">&#9678;</div>
+</header>
+
+<section class="screen on" id="home">
+  <div class="hero">
+    <div class="cap">Total reach</div>
+    <div class="big"><span id="revBig">0</span></div>
+    <div class="sub" id="revSub">No campaigns logged yet. Record your first post below.</div>
+  </div>
+  <div class="stats">
+    <div class="stat"><span>Posts</span><b id="stPosts">0</b></div>
+    <div class="stat"><span>Engaged</span><b id="stEng">0</b></div>
+    <div class="stat"><span>Spend</span><b id="stSpend">$0</b></div>
+  </div>
+
+  <h2 class="sec">Quick record <span>today</span></h2>
+  <div class="card">
+    <div class="seg" id="typeSeg">
+      <button class="on" data-t="post">Post</button>
+      <button data-t="spend">Spend</button>
+      <button data-t="note">Note</button>
+    </div>
+    <label id="lblTitle">What went out?</label>
+    <input id="fTitle" placeholder="Mochi proof reel">
+    <div id="chanWrap"><label>Channel</label>
+      <select id="fChan"><option>Instagram</option><option>Threads</option><option>TikTok</option><option>WhatsApp</option><option>Email</option><option>Other</option></select>
+    </div>
+    <div id="numWrap" class="row2">
+      <div><label id="lblN1">Reach</label><input id="fN1" inputmode="numeric" placeholder="1200"></div>
+      <div><label id="lblN2">Likes</label><input id="fN2" inputmode="numeric" placeholder="80"></div>
+    </div>
+    <label>Note <span style="text-transform:none;letter-spacing:0;color:#6f4d63">optional</span></label>
+    <input id="fNote" placeholder="hook, link, anything">
+    <button class="btn" id="saveBtn">Save record</button>
+  </div>
+
+  <h2 class="sec" style="margin-top:24px">Channel split <span>reach</span></h2>
+  <div class="card" id="split"></div>
+</section>
+
+<section class="screen" id="records">
+  <h2 class="sec">Campaigns <span id="ledgerCount">0 records</span></h2>
+  <div class="card list" id="ledger"></div>
+</section>
+
+<section class="screen" id="notes">
+  <h2 class="sec">Marketing brain <span>ideas</span></h2>
+  <div class="card">
+    <label>Quick note</label>
+    <textarea id="fBig" placeholder="Angles, hooks, what to try next..."></textarea>
+    <button class="btn" id="noteBtn">Save note</button>
+  </div>
+  <div class="card" id="noteBox" style="margin-top:14px"></div>
+</section>
+</div>
+
+<nav class="tab" id="nav">
+  <button class="on" data-s="home">Home</button>
+  <button data-s="records">Campaigns</button>
+  <button data-s="notes">Notes</button>
+</nav>
+<div class="toast" id="toast"></div>
+
+<script>
+var S={recs:[],notes:[],tab:"post"};
+try{var h=location.hash.replace(/^#/,'');if(h){var o=JSON.parse(decodeURIComponent(atob(h)));if(o&&o.recs)S=o;}}catch(e){}
+var $=s=>document.querySelector(s);
+var enc=()=>btoa(encodeURIComponent(JSON.stringify(S)));
+var persist=()=>{try{history.replaceState(null,'','#'+enc());}catch(e){}};
+var toast=m=>{var t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(window._tt);window._tt=setTimeout(()=>t.classList.remove('on'),1500);};
+var num=n=>Math.round(n).toLocaleString();
+var esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+var now=()=>{var d=new Date();return d.toLocaleDateString(undefined,{day:'numeric',month:'short'});};
+var chanClass=c=>({Instagram:'ig',TikTok:'tt',Threads:'th'}[c]||'');
+
+var show=s=>{document.querySelectorAll('.screen').forEach(e=>e.classList.toggle('on',e.id===s));document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.s===s));window.scrollTo(0,0);};
+document.querySelectorAll('#nav button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.s)));
+document.querySelectorAll('#typeSeg button').forEach(b=>b.addEventListener('click',()=>{
+  S.tab=b.dataset.t;document.querySelectorAll('#typeSeg button').forEach(x=>x.classList.toggle('on',x===b));
+  var isNote=S.tab==='note',isSpend=S.tab==='spend';
+  $('#chanWrap').style.display=(isNote||isSpend)?'none':'block';
+  $('#numWrap').style.display=isNote?'none':'grid';
+  $('#lblTitle').textContent=isNote?'Note title':(isSpend?'What for?':'What went out?');
+  $('#lblN1').textContent=isSpend?'Amount ($)':'Reach';
+  $('#lblN2').textContent=isSpend?'Qty':'Likes';
+  $('#fN1').placeholder=isSpend?'20':'1200';
+  $('#fN2').placeholder=isSpend?'1':'80';
+}));
+
+var render=()=>{
+  var posts=S.recs.filter(r=>r.t==='post'),spends=S.recs.filter(r=>r.t==='spend');
+  var reach=posts.reduce((a,r)=>a+(r.n1||0),0),eng=posts.reduce((a,r)=>a+(r.n2||0),0),sp=spends.reduce((a,r)=>a+r.n1*r.q,0);
+  $('#revBig').textContent=num(reach);
+  $('#revSub').textContent=S.recs.length?(posts.length+" post"+(posts.length!==1?"s":"")+" · "+num(eng)+" engaged · $"+num(sp)+" spent"):"No campaigns logged yet. Record your first post below.";
+  $('#stPosts').textContent=posts.length;
+  $('#stEng').textContent=num(eng);
+  $('#stSpend').textContent='$'+num(sp);
+  var led=$('#ledger');$('#ledgerCount').textContent=S.recs.length+" record"+(S.recs.length!==1?"s":"");
+  if(!S.recs.length){led.innerHTML='<div class="empty">Nothing logged yet.<br>Your first post starts the record.</div>';}
+  else{led.innerHTML=S.recs.slice().reverse().map((r,i)=>{var idx=S.recs.length-1-i;
+    var ic=r.t==='post'?'&#9650;':(r.t==='spend'?'&#8601;':'&#9998;');var cl=r.t==='spend'?'sp':'';
+    var amt=r.t==='note'?'':(r.t==='spend'?('<span class="amt">-$'+num(r.n1*r.q)+'</span>'):('<span class="amt">'+num(r.n1)+'</span>'));
+    var p=r.c?('<span class="pill '+chanClass(r.c)+'">'+esc(r.c)+'</span>'):'';
+    return '<div class="item"><div class="ic '+cl+'">'+ic+'</div><div class="it"><b>'+esc(r.n)+'</b><span>'+p+r.d+(r.n2&&r.t==='post'?' &middot; '+num(r.n2)+' likes':'')+(r.nt?' &middot; '+esc(r.nt):'')+'</span></div>'+amt+'<button class="del" data-i="'+idx+'">&times;</button></div>';}).join('');}
+  document.querySelectorAll('.del').forEach(b=>b.addEventListener('click',()=>{S.recs.splice(+b.dataset.i,1);persist();render();toast('Removed');}));
+  var nb=$('#noteBox');
+  nb.innerHTML=S.notes.length?S.notes.slice().reverse().map(n=>'<div class="note"><b>'+esc(n.n)+'</b><span>'+esc(n.nt||'')+' &middot; '+n.d+'</span></div>').join(''):'<div class="empty">No notes yet.</div>';
+  var by={};posts.forEach(r=>{var c=r.c||'Other';by[c]=(by[c]||0)+(r.n1||0);});
+  var keys=Object.keys(by).sort((a,b)=>by[b]-by[a]);var mx=keys.length?by[keys[0]]:1;
+  $('#split').innerHTML=keys.length?keys.map(k=>'<div style="margin:10px 0"><div style="display:flex;justify-content:space-between;font-size:12.5px;color:var(--dim)"><span>'+esc(k)+'</span><span style="color:#fff">'+num(by[k])+'</span></div><div class="bar"><i style="width:'+Math.round(by[k]/mx*100)+'%"></i></div></div>').join(''):'<div class="empty">Log a post to see the split.</div>';
+};
+
+$('#saveBtn').addEventListener('click',()=>{
+  var t=$('#fTitle').value.trim();if(!t){toast('Add a title first');return;}
+  if(S.tab==='note'){S.notes.push({n:t,nt:$('#fNote').value.trim(),d:now()});}
+  else{var a=parseFloat($('#fN1').value)||0;
+    if(S.tab==='spend'&&!(a>0)){toast('Add an amount');return;}
+    S.recs.push({t:S.tab,n:t,c:S.tab==='post'?$('#fChan').value:'',n1:a,n2:parseFloat($('#fN2').value)||0,q:Math.max(1,parseInt($('#fN2').value)||1),nt:$('#fNote').value.trim(),d:now()});}
+  persist();render();$('#fTitle').value='';$('#fN1').value='';$('#fN2').value='';$('#fNote').value='';toast('Saved');show(S.tab==='note'?'notes':'records');
+});
+$('#noteBtn').addEventListener('click',()=>{
+  var v=$('#fBig').value.trim();if(!v){toast('Write something');return;}
+  S.notes.push({n:v.slice(0,60),nt:v.length>60?v.slice(60):'',d:now()});persist();render();$('#fBig').value='';toast('Note saved');
+});
+render();
+</script></body></html>
