@@ -1,0 +1,468 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0610">
+<title>Lina Labs · Small Business Suite</title>
+<style>
+:root{--bg:#0b0610;--card:#160b1a;--line:#3a1c33;--pink:#ff6fae;--pink2:#ffa8cf;--dim:#b794ad;--cyan:#7fe6ff;--green:#9be7b4;--amber:#ffcf8a;--gold:#e9c9a0}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+body{min-height:100dvh;padding:env(safe-area-inset-top) 0 calc(132px + env(safe-area-inset-bottom))}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;background-image:linear-gradient(rgba(255,111,174,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,111,174,.05) 1px,transparent 1px);background-size:26px 26px;mask-image:radial-gradient(circle at 50% 0,#000,transparent 72%)}
+.wrap{max-width:520px;margin:0 auto;padding:0 20px;position:relative}
+.glow{position:fixed;top:-140px;left:50%;transform:translateX(-50%);width:420px;height:300px;background:radial-gradient(closest-side,rgba(255,111,174,.28),transparent 70%);pointer-events:none;filter:blur(10px)}
+header.top{display:flex;align-items:center;justify-content:space-between;padding:26px 0 12px;position:relative}
+.brand{font-family:Georgia,'Times New Roman',serif;font-size:27px;letter-spacing:.3px}
+.brand small{display:block;font-family:inherit;font-size:11px;letter-spacing:3.2px;text-transform:uppercase;color:var(--dim);margin-top:5px}
+.hr{display:flex;gap:8px;align-items:center}
+.dot{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;background:linear-gradient(145deg,#1d0f22,#120914);color:var(--pink);font-size:15px}
+button.dot{cursor:pointer}
+.switcher{display:flex;gap:6px;background:#0e0712;border:1px solid var(--line);border-radius:16px;padding:5px;margin:4px 0 6px;position:relative;z-index:2}
+.switcher button{flex:1;border:0;background:transparent;color:var(--dim);padding:10px 0;border-radius:12px;font-size:12.5px;font-weight:500;letter-spacing:.4px}
+.switcher button.on{background:linear-gradient(145deg,#ffa8cf,#ff6fae);color:#1a0410;font-weight:600}
+.hero{border:1px solid var(--line);border-radius:26px;padding:22px 22px 20px;background:linear-gradient(160deg,#1b0e20,#0f0713 70%);position:relative;overflow:hidden;margin-top:14px}
+.hero:after{content:"";position:absolute;right:-60px;top:-70px;width:180px;height:180px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,111,174,.35),transparent)}
+.cap{font-size:10.5px;letter-spacing:3px;text-transform:uppercase;color:var(--dim)}
+.big{font-family:Georgia,serif;font-size:42px;line-height:1;margin:12px 0 4px;letter-spacing:-.5px}
+.big em{font-style:normal;font-size:18px;color:var(--pink2);margin-right:4px;vertical-align:6px}
+.sub{font-size:12.5px;color:var(--dim)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.stat{border:1px solid var(--line);border-radius:18px;padding:13px 12px;background:var(--card);position:relative;overflow:hidden}
+.stat:before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:linear-gradient(var(--pink),transparent)}
+.stat b{display:block;font-family:Georgia,serif;font-size:20px;font-weight:400;margin-top:4px}
+.stat span{font-size:9.5px;letter-spacing:1.6px;text-transform:uppercase;color:var(--dim)}
+h2.sec{font-family:Georgia,serif;font-weight:400;font-size:18px;margin:26px 0 12px;display:flex;justify-content:space-between;align-items:baseline}
+h2.sec span{font-family:inherit;font-size:10.5px;letter-spacing:2px;color:var(--dim);text-transform:uppercase}
+.card{border:1px solid var(--line);border-radius:20px;padding:16px;background:var(--card)}
+.seg{display:flex;gap:6px;background:#0e0712;border:1px solid var(--line);border-radius:16px;padding:5px;margin-bottom:14px}
+.seg button{flex:1;border:0;background:transparent;color:var(--dim);padding:10px 0;border-radius:12px;font-size:12.5px;letter-spacing:.4px}
+.seg button.on{background:linear-gradient(145deg,#ff6fae,#e04c8c);color:#1a0410;font-weight:600}
+.seg.mini button{padding:8px 0;font-size:11.5px}
+label{display:block;font-size:10.5px;letter-spacing:2px;text-transform:uppercase;color:var(--dim);margin:12px 0 6px}
+input,textarea,select{width:100%;background:#0e0712;border:1px solid var(--line);border-radius:14px;color:#fff;font-size:15px;padding:13px 14px;font-family:inherit;outline:none;-webkit-appearance:none;appearance:none}
+input:focus,textarea:focus,select:focus{border-color:var(--pink)}
+textarea{min-height:76px;resize:vertical}
+.row2{display:grid;grid-template-columns:1.4fr 1fr;gap:10px}
+.btn{width:100%;margin-top:16px;border:0;border-radius:16px;padding:15px;font-size:14.5px;font-weight:600;letter-spacing:.4px;color:#1a0410;background:linear-gradient(145deg,#ffa8cf,#ff6fae 60%,#e04c8c);box-shadow:0 10px 30px -12px rgba(255,111,174,.7)}
+.list{margin-top:4px}
+.item{display:flex;align-items:center;gap:13px;padding:14px 2px;border-bottom:1px solid rgba(255,111,174,.10)}
+.item:last-child{border-bottom:0}
+.ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:14px;border:1px solid var(--line);background:#0e0712;flex:0 0 auto;color:var(--pink2);font-family:ui-monospace,Menlo,monospace}
+.ic.in{color:var(--green);border-color:#1e4630}.ic.out{color:#ff9db8;border-color:#4a1c2b}
+.ic.bug{color:#ff9db8;border-color:#4a1c2b}.ic.rel{color:var(--green);border-color:#1e4630}
+.it{flex:1;min-width:0}
+.it b{display:block;font-size:14.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.it span{font-size:11.5px;color:var(--dim)}
+.amt{font-family:Georgia,serif;font-size:15px;color:var(--pink2);text-align:right}
+.amt.in{color:var(--green)}.amt.out{color:#ff9db8}
+.pill{display:inline-block;font-size:9.5px;letter-spacing:1px;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:3px 9px;color:var(--dim);margin-right:6px}
+.pill.ig{color:#ffa8cf;border-color:#4a1c2b}.pill.tt{color:var(--cyan);border-color:#1c3d4a}.pill.th{color:#c9b3ff;border-color:#33244a}
+.st{font-size:10px;letter-spacing:1px;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:4px 9px;color:var(--dim);flex:0 0 auto}
+.st.done{color:var(--green);border-color:#1e4630}.st.wip{color:var(--amber);border-color:#4a3a1c}.st.bug{color:#ff9db8;border-color:#4a1c2b}
+.del{border:0;background:transparent;color:#5c3a52;font-size:16px;padding:4px 2px}
+.empty{text-align:center;color:var(--dim);font-size:13px;padding:26px 10px}
+.note{border-left:2px solid var(--pink);padding:2px 0 2px 12px;margin:14px 0}
+.note b{display:block;font-size:14.5px;font-weight:500}
+.note span{font-size:11.5px;color:var(--dim)}
+.bar{height:6px;border-radius:6px;background:#2a1426;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#7fe6ff,#ff6fae)}
+nav.tab{position:fixed;left:0;right:0;bottom:0;padding:10px 20px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(to top,#0b0610 60%,transparent);display:flex;justify-content:center;gap:8px;z-index:5;pointer-events:none}
+nav.tab button{pointer-events:auto;border:1px solid var(--line);background:rgba(22,11,26,.94);backdrop-filter:blur(10px);color:var(--dim);border-radius:16px;padding:11px 0;font-size:11px;letter-spacing:.4px;flex:1;max-width:96px}
+nav.tab button.on{color:#1a0410;border-color:transparent;background:linear-gradient(145deg,#ffa8cf,#ff6fae)}
+.app{display:none}.app.on{display:block}
+.screen{display:none;animation:f .35s ease}
+.screen.on{display:block}
+@keyframes f{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.toast{position:fixed;left:50%;bottom:132px;transform:translateX(-50%) translateY(20px);background:#fff;color:#1a0410;padding:11px 18px;border-radius:14px;font-size:13px;font-weight:600;opacity:0;transition:.3s;pointer-events:none;z-index:9}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.step{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid rgba(255,111,174,.10)}
+.step:last-child{border-bottom:0}
+.step i{flex:0 0 auto;width:24px;height:24px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:11px;color:var(--pink2);font-family:ui-monospace,Menlo,monospace}
+.step b{display:block;font-size:14px;font-weight:500;margin-bottom:3px}
+.step p{margin:0;font-size:12.5px;line-height:1.5;color:var(--dim)}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid rgba(255,111,174,.10);font-size:12.5px}
+.kv:last-child{border-bottom:0}
+.kv span{color:var(--dim)}
+.kv b{font-weight:500;text-align:right}
+.quote{font-family:Georgia,serif;font-size:15px;line-height:1.5;margin:2px 0 10px;color:#f3e4ee}
+</style></head><body>
+<div class="glow"></div>
+<div class="wrap">
+<header class="top">
+  <div class="brand"><span id="brandLabel">Business</span><small id="brandSub">Lina Labs · Money</small></div>
+  <div class="hr">
+    <button class="dot" id="exportBtn" title="Export your data">&#8681;</button>
+    <div class="dot" id="brandIcon">&#10022;</div>
+  </div>
+</header>
+
+<div class="switcher" id="switcher">
+  <button data-app="business" class="on">Business</button>
+  <button data-app="developer">Developer</button>
+  <button data-app="marketing">Marketing</button>
+</div>
+
+<!-- ================= BUSINESS ================= -->
+<div class="app on" id="app-business">
+  <section class="screen on" id="business-home">
+    <div class="hero">
+      <div class="cap">Total revenue</div>
+      <div class="big"><em>$</em><span id="bizRev">0</span></div>
+      <div class="sub" id="bizRevSub">No records yet. Log your first sale below.</div>
+    </div>
+    <div class="stats">
+      <div class="stat"><span>Orders</span><b id="bizOrders">0</b></div>
+      <div class="stat"><span>Avg order</span><b id="bizAvg">$0</b></div>
+      <div class="stat"><span>Expenses</span><b id="bizExp">$0</b></div>
+    </div>
+    <h2 class="sec">Quick record <span>today</span></h2>
+    <div class="card">
+      <div class="seg" id="bizSeg">
+        <button class="on" data-t="in">Sale</button>
+        <button data-t="out">Expense</button>
+        <button data-t="note">Note</button>
+      </div>
+      <label id="bizLbl">What sold?</label>
+      <input id="bizTitle" placeholder="Custom planner">
+      <div id="bizAmtWrap" class="row2">
+        <div><label>Amount ($)</label><input id="bizAmt" inputmode="decimal" placeholder="20"></div>
+        <div><label>Qty</label><input id="bizQty" inputmode="numeric" placeholder="1"></div>
+      </div>
+      <label>Note <span style="text-transform:none;letter-spacing:0;color:#6f4d63">optional</span></label>
+      <input id="bizNote" placeholder="buyer, channel, anything">
+      <button class="btn" id="bizSave">Save record</button>
+    </div>
+  </section>
+  <section class="screen" id="business-records">
+    <h2 class="sec">Ledger <span id="bizCount">0 records</span></h2>
+    <div class="card list" id="bizLedger"></div>
+  </section>
+  <section class="screen" id="business-notes">
+    <h2 class="sec">Notes <span>business</span></h2>
+    <div class="card">
+      <label>Quick note</label>
+      <textarea id="bizBig" placeholder="Ideas, pricing, what to try next..."></textarea>
+      <button class="btn" id="bizNoteBtn">Save note</button>
+    </div>
+    <div class="card" id="bizNoteBox" style="margin-top:14px"></div>
+  </section>
+
+  <section class="screen" id="business-guide">
+    <h2 class="sec">Start here <span>guide</span></h2>
+    <div class="card">
+      <div class="step"><i>1</i><div><b>Log the sale the day it happens</b><p>Title, amount, channel. Ten seconds now saves an hour of guessing at month end.</p></div></div>
+      <div class="step"><i>2</i><div><b>Log expenses, even small ones</b><p>Revenue lies. Profit is revenue minus what it cost you. The Expenses tile is the honest one.</p></div></div>
+      <div class="step"><i>3</i><div><b>Export a backup weekly</b><p>The arrow at the top right downloads a JSON copy. Everything lives in this browser only, so clearing site data or changing phones wipes it.</p></div></div>
+    </div>
+    <h2 class="sec">Money you should know <span>basics</span></h2>
+    <div class="card">
+      <div class="kv"><span>Price floor</span><b>cost + your hours</b></div>
+      <div class="kv"><span>Break-even</span><b>fixed costs ÷ (price − cost)</b></div>
+      <div class="kv"><span>Keep separate</span><b>business money ≠ pocket money</b></div>
+      <div class="kv"><span>Keep proof</span><b>receipt, transfer slip, chat</b></div>
+      <div class="kv"><span>Tax</span><b>set aside a slice monthly</b></div>
+    </div>
+    <h2 class="sec">For your portfolio <span>say it plainly</span></h2>
+    <div class="card">
+      <p class="quote">"A small business dashboard I designed and built, no framework, no backend: three linked tools sharing one data layer."</p>
+      <div class="kv"><span>What it is</span><b>one-page suite, 3 dashboards</b></div>
+      <div class="kv"><span>Built with</span><b>plain HTML, CSS, JS</b></div>
+      <div class="kv"><span>State</span><b>saves in browser, exported as JSON</b></div>
+      <div class="kv"><span>Screens</span><b>390px and 360px, tap-first</b></div>
+      <div class="kv"><span>Honest scope</span><b>local only, no login, no sync</b></div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <p class="quote" style="margin-bottom:0">Recruiters do not read features. They read one sentence that is true and specific, then poke at the thing. So the sentence above stays plain, and nothing in it overclaims.</p>
+    </div>
+  </section>
+</div>
+
+<!-- ================= DEVELOPER ================= -->
+<div class="app" id="app-developer">
+  <section class="screen on" id="developer-home">
+    <div class="hero">
+      <div class="cap">Open issues</div>
+      <div class="big"><span id="devOpen">0</span></div>
+      <div class="sub" id="devSub">No issues tracked yet. Log your first task below.</div>
+    </div>
+    <div class="stats">
+      <div class="stat"><span>Bugs</span><b id="devBugs">0</b></div>
+      <div class="stat"><span>In progress</span><b id="devWip">0</b></div>
+      <div class="stat"><span>Shipped</span><b id="devShip">0</b></div>
+    </div>
+    <h2 class="sec">New issue <span>today</span></h2>
+    <div class="card">
+      <div class="seg" id="devSeg">
+        <button class="on" data-t="feat">Feature</button>
+        <button data-t="bug">Bug</button>
+        <button data-t="rel">Release</button>
+        <button data-t="note">Note</button>
+      </div>
+      <label id="devLbl">What are you building?</label>
+      <input id="devTitle" placeholder="Add dark mode toggle">
+      <div id="devPrWrap"><label>Priority</label>
+        <div class="seg mini" id="devPrSeg">
+          <button data-p="1">Low</button><button class="on" data-p="2">Normal</button><button data-p="3">High</button>
+        </div>
+      </div>
+      <div id="devStWrap"><label>Status</label>
+        <select id="devStatus"><option>Open</option><option>In progress</option><option>Shipped</option></select>
+      </div>
+      <label>Note <span style="text-transform:none;letter-spacing:0;color:#6f4d63">optional</span></label>
+      <input id="devNote" placeholder="file, branch, anything">
+      <button class="btn" id="devSave">Save issue</button>
+    </div>
+    <h2 class="sec" style="margin-top:24px">By type <span>count</span></h2>
+    <div class="card" id="devSplit"></div>
+  </section>
+  <section class="screen" id="developer-records">
+    <h2 class="sec">Board <span id="devCount">0 issues</span></h2>
+    <div class="card list" id="devLedger"></div>
+  </section>
+  <section class="screen" id="developer-notes">
+    <h2 class="sec">Dev notes <span>notes</span></h2>
+    <div class="card">
+      <label>Quick note</label>
+      <textarea id="devBig" placeholder="Architecture, decisions, what broke..."></textarea>
+      <button class="btn" id="devNoteBtn">Save note</button>
+    </div>
+    <div class="card" id="devNoteBox" style="margin-top:14px"></div>
+  </section>
+
+  <section class="screen" id="developer-guide">
+    <h2 class="sec">Start here <span>guide</span></h2>
+    <div class="card">
+      <div class="step"><i>1</i><div><b>Write the bug before you open the editor</b><p>What you clicked, what you expected, what happened. Half of them solve themselves in the writing.</p></div></div>
+      <div class="step"><i>2</i><div><b>One issue in progress</b><p>More than one means nothing is actually moving. Move it to Shipped only when you have seen it work.</p></div></div>
+      <div class="step"><i>3</i><div><b>Log the release notes in plain words</b><p>"Fixed taps on bottom buttons" beats "v1.2 misc fixes" a month later.</p></div></div>
+    </div>
+    <h2 class="sec">For your portfolio <span>say it plainly</span></h2>
+    <div class="card">
+      <p class="quote">"I keep a build log for every project: what broke, what shipped, in that order."</p>
+      <div class="kv"><span>Shows</span><b>process, not just output</b></div>
+      <div class="kv"><span>What to show</span><b>three real entries, no filler</b></div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= MARKETING ================= -->
+<div class="app" id="app-marketing">
+  <section class="screen on" id="marketing-home">
+    <div class="hero">
+      <div class="cap">Total reach</div>
+      <div class="big"><span id="mktReach">0</span></div>
+      <div class="sub" id="mktSub">No campaigns logged yet. Record your first post below.</div>
+    </div>
+    <div class="stats">
+      <div class="stat"><span>Posts</span><b id="mktPosts">0</b></div>
+      <div class="stat"><span>Engaged</span><b id="mktEng">0</b></div>
+      <div class="stat"><span>Spend</span><b id="mktSpend">$0</b></div>
+    </div>
+    <h2 class="sec">Quick record <span>today</span></h2>
+    <div class="card">
+      <div class="seg" id="mktSeg">
+        <button class="on" data-t="post">Post</button>
+        <button data-t="spend">Spend</button>
+        <button data-t="note">Note</button>
+      </div>
+      <label id="mktLbl">What went out?</label>
+      <input id="mktTitle" placeholder="Launch reel">
+      <div id="mktChanWrap"><label>Channel</label>
+        <select id="mktChan"><option>Instagram</option><option>Threads</option><option>TikTok</option><option>WhatsApp</option><option>Email</option><option>Other</option></select>
+      </div>
+      <div id="mktNumWrap" class="row2">
+        <div><label id="mktLbl1">Reach</label><input id="mktN1" inputmode="numeric" placeholder="1200"></div>
+        <div><label id="mktLbl2">Likes</label><input id="mktN2" inputmode="numeric" placeholder="80"></div>
+      </div>
+      <label>Note <span style="text-transform:none;letter-spacing:0;color:#6f4d63">optional</span></label>
+      <input id="mktNote" placeholder="hook, link, anything">
+      <button class="btn" id="mktSave">Save record</button>
+    </div>
+    <h2 class="sec" style="margin-top:24px">Channel split <span>reach</span></h2>
+    <div class="card" id="mktSplit"></div>
+  </section>
+  <section class="screen" id="marketing-records">
+    <h2 class="sec">Campaigns <span id="mktCount">0 records</span></h2>
+    <div class="card list" id="mktLedger"></div>
+  </section>
+  <section class="screen" id="marketing-notes">
+    <h2 class="sec">Marketing notes <span>ideas</span></h2>
+    <div class="card">
+      <label>Quick note</label>
+      <textarea id="mktBig" placeholder="Angles, hooks, what to try next..."></textarea>
+      <button class="btn" id="mktNoteBtn">Save note</button>
+    </div>
+    <div class="card" id="mktNoteBox" style="margin-top:14px"></div>
+  </section>
+
+  <section class="screen" id="marketing-guide">
+    <h2 class="sec">Start here <span>guide</span></h2>
+    <div class="card">
+      <div class="step"><i>1</i><div><b>One channel, not five</b><p>Pick where your buyers already are and post there until it works or clearly does not.</p></div></div>
+      <div class="step"><i>2</i><div><b>Reach is not interest</b><p>A thousand views and two saves is a weak hook. Twenty saves is a message worth keeping.</p></div></div>
+      <div class="step"><i>3</i><div><b>Log spend the day you spend it</b><p>Ads are easy to forget. Small amounts quietly outlast revenue.</p></div></div>
+    </div>
+    <h2 class="sec">For your portfolio <span>say it plainly</span></h2>
+    <div class="card">
+      <p class="quote">"I test one hook per week, log reach and saves, and keep the ones that repeat."</p>
+      <div class="kv"><span>Shows</span><b>judgment with numbers</b></div>
+      <div class="kv"><span>Avoid</span><b>vanity totals alone</b></div>
+    </div>
+  </section>
+</div>
+</div>
+
+<nav class="tab" id="nav"></nav>
+<div class="toast" id="toast"></div>
+
+<script>
+var KEY='llabs.suite.v1';
+var APPS={
+ business:{label:'Business',sub:'Lina Labs · Money',icon:'&#10022;',tabs:[['home','Home'],['records','Ledger'],['notes','Notes'],['guide','Guide']]},
+ developer:{label:'Developer',sub:'Lina Labs · Build log',icon:'&lt;/&gt;',tabs:[['home','Home'],['records','Board'],['notes','Notes'],['guide','Guide']]},
+ marketing:{label:'Marketing',sub:'Lina Labs · Growth',icon:'&#9678;',tabs:[['home','Home'],['records','Campaigns'],['notes','Notes'],['guide','Guide']]}
+};
+var DB=load();
+function blank(){return{business:{recs:[],notes:[],tab:'in'},developer:{recs:[],notes:[],tab:'feat',pri:2},marketing:{recs:[],notes:[],tab:'post'}};}
+function load(){try{var r=JSON.parse(localStorage.getItem(KEY));if(r&&r.business)return r;}catch(e){}return blank();}
+var active='business',screen='home',$=function(s){return document.querySelector(s);};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(DB));}catch(e){}}
+function esc(s){return String(s).replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});}
+function now(){var d=new Date();return d.toLocaleDateString(undefined,{day:'numeric',month:'short'});}
+function num(n){return Math.round(n).toLocaleString();}
+function money(n){return "$"+(Math.round(n*100)/100).toLocaleString();}
+var tt;
+function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('on');},1500);}
+function notesHTML(notes){return notes.length?notes.slice().reverse().map(function(n){return '<div class="note"><b>'+esc(n.n)+'</b><span>'+esc(n.nt||'')+' &middot; '+n.d+'</span></div>';}).join(''):'<div class="empty">No notes yet.</div>';}
+
+function setApp(app){
+  active=app;screen='home';var c=APPS[app];
+  $('#brandLabel').textContent=c.label;$('#brandSub').textContent=c.sub;$('#brandIcon').innerHTML=c.icon;
+  document.querySelectorAll('#switcher button').forEach(function(b){b.classList.toggle('on',b.dataset.app===app);});
+  document.querySelectorAll('.app').forEach(function(a){a.classList.toggle('on',a.id==='app-'+app);});
+  buildNav();
+  document.querySelectorAll('.app .screen').forEach(function(s){s.classList.remove('on');});
+  var h=document.getElementById(app+'-home');if(h)h.classList.add('on');
+  window.scrollTo(0,0);
+}
+function buildNav(){
+  var nav=$('#nav');nav.innerHTML='';
+  APPS[active].tabs.forEach(function(t){
+    var b=document.createElement('button');b.textContent=t[1];b.dataset.scr=t[0];
+    b.className=t[0]===screen?'on':'';
+    b.onclick=function(){setScreen(t[0]);};
+    nav.appendChild(b);
+  });
+}
+function setScreen(scr){
+  screen=scr;
+  document.querySelectorAll('.app .screen').forEach(function(s){s.classList.remove('on');});
+  var el=document.getElementById(active+'-'+scr);if(el)el.classList.add('on');
+  document.querySelectorAll('#nav button').forEach(function(b){b.classList.toggle('on',b.dataset.scr===scr);});
+  window.scrollTo(0,0);
+}
+document.querySelectorAll('#switcher button').forEach(function(b){b.addEventListener('click',function(){setApp(b.dataset.app);});});
+
+// ---------- BUSINESS ----------
+function renderBiz(){
+  var B=DB.business,inc=B.recs.filter(function(r){return r.t==='in';}),exp=B.recs.filter(function(r){return r.t==='out';});
+  var rev=inc.reduce(function(a,r){return a+r.a*r.q;},0),ex=exp.reduce(function(a,r){return a+r.a*r.q;},0),qty=inc.reduce(function(a,r){return a+r.q;},0);
+  $('#bizRev').textContent=(Math.round(rev*100)/100).toLocaleString();
+  $('#bizRevSub').textContent=B.recs.length?(inc.length+" sale"+(inc.length!==1?"s":"")+", profit "+money(rev-ex)+" after expenses"):"No records yet. Log your first sale below.";
+  $('#bizOrders').textContent=qty;$('#bizAvg').textContent=money(qty?rev/qty:0);$('#bizExp').textContent=money(ex);
+  var led=$('#bizLedger');$('#bizCount').textContent=B.recs.length+" record"+(B.recs.length!==1?"s":"");
+  if(!B.recs.length){led.innerHTML='<div class="empty">Nothing logged yet.<br>Your ledger starts with the first sale.</div>';}
+  else{led.innerHTML=B.recs.slice().reverse().map(function(r,i){var idx=B.recs.length-1-i;
+    var ic=r.t==='in'?'&#8599;':(r.t==='out'?'&#8601;':'&#9998;');var cl=r.t==='out'?'out':(r.t==='in'?'in':'');
+    var amt=r.t==='note'?'':('<span class="amt '+cl+'">'+(r.t==='out'?'-':'+')+money(r.a*r.q)+'</span>');
+    return '<div class="item"><div class="ic '+cl+'">'+ic+'</div><div class="it"><b>'+esc(r.n)+'</b><span>'+r.d+(r.nt?' &middot; '+esc(r.nt):'')+(r.q>1?' &middot; x'+r.q:'')+'</span></div>'+amt+'<button class="del" data-i="'+idx+'">&times;</button></div>';}).join('');}
+  led.querySelectorAll('.del').forEach(function(b){b.onclick=function(){B.recs.splice(+b.dataset.i,1);save();renderBiz();toast('Removed');};});
+  $('#bizNoteBox').innerHTML=notesHTML(B.notes);
+}
+document.querySelectorAll('#bizSeg button').forEach(function(b){b.addEventListener('click',function(){
+  DB.business.tab=b.dataset.t;document.querySelectorAll('#bizSeg button').forEach(function(x){x.classList.toggle('on',x===b);});
+  var isNote=b.dataset.t==='note';$('#bizAmtWrap').style.display=isNote?'none':'grid';
+  $('#bizLbl').textContent=isNote?'Note title':'What '+(b.dataset.t==='in'?'sold?':'was it for?');
+});});
+$('#bizSave').onclick=function(){var B=DB.business,t=$('#bizTitle').value.trim();if(!t){toast('Add a title first');return;}
+  if(B.tab==='note'){B.notes.push({n:t,nt:$('#bizNote').value.trim(),d:now()});}
+  else{var a=parseFloat($('#bizAmt').value);if(!(a>0)){toast('Add an amount');return;}B.recs.push({t:B.tab,n:t,a:a,q:Math.max(1,parseInt($('#bizQty').value)||1),nt:$('#bizNote').value.trim(),d:now()});}
+  save();renderBiz();$('#bizTitle').value='';$('#bizAmt').value='';$('#bizQty').value='';$('#bizNote').value='';toast('Saved');setScreen(B.tab==='note'?'notes':'records');};
+$('#bizNoteBtn').onclick=function(){var v=$('#bizBig').value.trim();if(!v){toast('Write something');return;}DB.business.notes.push({n:v.slice(0,60),nt:v.length>60?v.slice(60):'',d:now()});save();renderBiz();$('#bizBig').value='';toast('Note saved');};
+
+// ---------- DEVELOPER ----------
+function renderDev(){
+  var D=DB.developer,bugs=D.recs.filter(function(r){return r.t==='bug'&&r.s!=='Shipped';}),wip=D.recs.filter(function(r){return r.s==='In progress';}),ship=D.recs.filter(function(r){return r.s==='Shipped';}),open=D.recs.filter(function(r){return r.t!=='note'&&r.s!=='Shipped';});
+  $('#devOpen').textContent=open.length;
+  $('#devSub').textContent=D.recs.length?(ship.length+" shipped · "+wip.length+" in progress · "+bugs.length+" open bug"+(bugs.length!==1?"s":"")):"No issues tracked yet. Log your first task below.";
+  $('#devBugs').textContent=bugs.length;$('#devWip').textContent=wip.length;$('#devShip').textContent=ship.length;
+  var lbl={feat:'Feature',bug:'Bug',rel:'Release',note:'Note'};
+  var led=$('#devLedger');$('#devCount').textContent=D.recs.length+" issue"+(D.recs.length!==1?"s":"");
+  if(!D.recs.length){led.innerHTML='<div class="empty">Board is empty.<br>First issue starts the log.</div>';}
+  else{led.innerHTML=D.recs.slice().reverse().map(function(r,i){var idx=D.recs.length-1-i;
+    var ic=r.t==='feat'?'&#9670;':(r.t==='bug'?'&#9888;':(r.t==='rel'?'&#9650;':'&#9998;'));var cl=r.t==='bug'?'bug':(r.t==='rel'?'rel':'');
+    var stars=r.t==='note'?'':('\u2605'.repeat(r.p||1));
+    var st=r.t==='note'?'':('<span class="st '+(r.s==='Shipped'?'done':(r.s==='In progress'?'wip':''))+'">'+esc(r.s)+'</span>');
+    return '<div class="item"><div class="ic '+cl+'">'+ic+'</div><div class="it"><b>'+esc(r.n)+'</b><span>'+lbl[r.t]+' &middot; '+r.d+(r.nt?' &middot; '+esc(r.nt):'')+(r.t!=='note'?(' &middot; '+stars):'')+'</span></div>'+st+'<button class="del" data-i="'+idx+'">&times;</button></div>';}).join('');}
+  led.querySelectorAll('.del').forEach(function(b){b.onclick=function(){D.recs.splice(+b.dataset.i,1);save();renderDev();toast('Removed');};});
+  $('#devNoteBox').innerHTML=notesHTML(D.notes);
+  var counts={};D.recs.forEach(function(r){counts[r.t]=(counts[r.t]||0)+1;});
+  var order=['feat','bug','rel','note'],mx=Math.max(1,counts.feat||0,counts.bug||0,counts.rel||0,counts.note||0);
+  var html=order.filter(function(k){return counts[k];}).map(function(k){return '<div style="margin:10px 0"><div style="display:flex;justify-content:space-between;font-size:12.5px;color:var(--dim)"><span>'+lbl[k]+'</span><span style="color:#fff">'+counts[k]+'</span></div><div class="bar"><i style="width:'+Math.round(counts[k]/mx*100)+'%"></i></div></div>';}).join('');
+  $('#devSplit').innerHTML=html||'<div class="empty">Log an issue to see the split.</div>';
+}
+document.querySelectorAll('#devSeg button').forEach(function(b){b.addEventListener('click',function(){
+  DB.developer.tab=b.dataset.t;document.querySelectorAll('#devSeg button').forEach(function(x){x.classList.toggle('on',x===b);});
+  var isNote=b.dataset.t==='note';$('#devPrWrap').style.display=isNote?'none':'block';$('#devStWrap').style.display=isNote?'none':'block';
+  $('#devLbl').textContent=isNote?'Note title':(b.dataset.t==='bug'?'What broke?':(b.dataset.t==='rel'?'Version / release':'What are you building?'));
+});});
+document.querySelectorAll('#devPrSeg button').forEach(function(b){b.addEventListener('click',function(){DB.developer.pri=+b.dataset.p;document.querySelectorAll('#devPrSeg button').forEach(function(x){x.classList.toggle('on',x===b);});});});
+$('#devSave').onclick=function(){var D=DB.developer,t=$('#devTitle').value.trim();if(!t){toast('Add a title first');return;}
+  if(D.tab==='note'){D.notes.push({n:t,nt:$('#devNote').value.trim(),d:now()});}
+  else{D.recs.push({t:D.tab,n:t,s:$('#devStatus').value,p:D.pri,nt:$('#devNote').value.trim(),d:now()});}
+  save();renderDev();$('#devTitle').value='';$('#devNote').value='';toast('Saved');setScreen(D.tab==='note'?'notes':'records');};
+$('#devNoteBtn').onclick=function(){var v=$('#devBig').value.trim();if(!v){toast('Write something');return;}DB.developer.notes.push({n:v.slice(0,60),nt:v.length>60?v.slice(60):'',d:now()});save();renderDev();$('#devBig').value='';toast('Note saved');};
+
+// ---------- MARKETING ----------
+function chanClass(c){return{Instagram:'ig',TikTok:'tt',Threads:'th'}[c]||'';}
+function renderMkt(){
+  var M=DB.marketing,posts=M.recs.filter(function(r){return r.t==='post';}),spends=M.recs.filter(function(r){return r.t==='spend';});
+  var reach=posts.reduce(function(a,r){return a+(r.n1||0);},0),eng=posts.reduce(function(a,r){return a+(r.n2||0);},0),sp=spends.reduce(function(a,r){return a+r.n1*r.q;},0);
+  $('#mktReach').textContent=num(reach);
+  $('#mktSub').textContent=M.recs.length?(posts.length+" post"+(posts.length!==1?"s":"")+" · "+num(eng)+" engaged · $"+num(sp)+" spent"):"No campaigns logged yet. Record your first post below.";
+  $('#mktPosts').textContent=posts.length;$('#mktEng').textContent=num(eng);$('#mktSpend').textContent='$'+num(sp);
+  var led=$('#mktLedger');$('#mktCount').textContent=M.recs.length+" record"+(M.recs.length!==1?"s":"");
+  if(!M.recs.length){led.innerHTML='<div class="empty">Nothing logged yet.<br>Your first post starts the record.</div>';}
+  else{led.innerHTML=M.recs.slice().reverse().map(function(r,i){var idx=M.recs.length-1-i;
+    var ic=r.t==='post'?'&#9650;':(r.t==='spend'?'&#8601;':'&#9998;');var cl=r.t==='spend'?'out':'';
+    var amt=r.t==='note'?'':(r.t==='spend'?('<span class="amt out">-$'+num(r.n1*r.q)+'</span>'):('<span class="amt">'+num(r.n1)+'</span>'));
+    var p=r.c?('<span class="pill '+chanClass(r.c)+'">'+esc(r.c)+'</span>'):'';
+    return '<div class="item"><div class="ic '+cl+'">'+ic+'</div><div class="it"><b>'+esc(r.n)+'</b><span>'+p+r.d+(r.n2&&r.t==='post'?' &middot; '+num(r.n2)+' likes':'')+(r.nt?' &middot; '+esc(r.nt):'')+'</span></div>'+amt+'<button class="del" data-i="'+idx+'">&times;</button></div>';}).join('');}
+  led.querySelectorAll('.del').forEach(function(b){b.onclick=function(){M.recs.splice(+b.dataset.i,1);save();renderMkt();toast('Removed');};});
+  $('#mktNoteBox').innerHTML=notesHTML(M.notes);
+  var by={};posts.forEach(function(r){var c=r.c||'Other';by[c]=(by[c]||0)+(r.n1||0);});
+  var keys=Object.keys(by).sort(function(a,b){return by[b]-by[a];}),mx=keys.length?by[keys[0]]:1;
+  $('#mktSplit').innerHTML=keys.length?keys.map(function(k){return '<div style="margin:10px 0"><div style="display:flex;justify-content:space-between;font-size:12.5px;color:var(--dim)"><span>'+esc(k)+'</span><span style="color:#fff">'+num(by[k])+'</span></div><div class="bar"><i style="width:'+Math.round(by[k]/mx*100)+'%"></i></div></div>';}).join(''):'<div class="empty">Log a post to see the split.</div>';
+}
+document.querySelectorAll('#mktSeg button').forEach(function(b){b.addEventListener('click',function(){
+  DB.marketing.tab=b.dataset.t;document.querySelectorAll('#mktSeg button').forEach(function(x){x.classList.toggle('on',x===b);});
+  var isNote=b.dataset.t==='note',isSpend=b.dataset.t==='spend';
+  $('#mktChanWrap').style.display=(isNote||isSpend)?'none':'block';$('#mktNumWrap').style.display=isNote?'none':'grid';
+  $('#mktLbl').textContent=isNote?'Note title':(isSpend?'What for?':'What went out?');
+  $('#mktLbl1').textContent=isSpend?'Amount ($)':'Reach';$('#mktLbl2').textContent=isSpend?'Qty':'Likes';
+  $('#mktN1').placeholder=isSpend?'20':'1200';$('#mktN2').placeholder=isSpend?'1':'80';
+});});
+$('#mktSave').onclick=function(){var M=DB.marketing,t=$('#mktTitle').value.trim();if(!t){toast('Add a title first');return;}
+  if(M.tab==='note'){M.notes.push({n:t,nt:$('#mktNote').value.trim(),d:now()});}
+  else{var a=parseFloat($('#mktN1').value)||0;if(M.tab==='spend'&&!(a>0)){toast('Add an amount');return;}
+    M.recs.push({t:M.tab,n:t,c:M.tab==='post'?$('#mktChan').value:'',n1:a,n2:parseFloat($('#mktN2').value)||0,q:Math.max(1,parseInt($('#mktN2').value)||1),nt:$('#mktNote').value.trim(),d:now()});}
+  save();renderMkt();$('#mktTitle').value='';$('#mktN1').value='';$('#mktN2').value='';$('#mktNote').value='';toast('Saved');setScreen(M.tab==='note'?'notes':'records');};
+$('#mktNoteBtn').onclick=function(){var v=$('#mktBig').value.trim();if(!v){toast('Write something');return;}DB.marketing.notes.push({n:v.slice(0,60),nt:v.length>60?v.slice(60):'',d:now()});save();renderMkt();$('#mktBig').value='';toast('Note saved');};
+
+// ---------- EXPORT ----------
+$('#exportBtn').onclick=function(){
+  var blob=new Blob([JSON.stringify(DB,null,2)],{type:'application/json'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='lina-labs-data-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();toast('Data exported');
+};
+
+renderBiz();renderDev();renderMkt();setApp('business');
+</script></body></html>
